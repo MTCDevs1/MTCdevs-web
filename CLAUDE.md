@@ -12,7 +12,7 @@ npm run lint     # ESLint
 
 ## Architecture
 
-One-page marketing website for **GoDev** — a digital solutions company targeting SMBs.
+One-page marketing website for **MTCDevs**, a digital solutions venture targeting small businesses in Montevideo / Uruguay. All site copy is in Spanish (Uruguayan voseo: "escribinos", "contanos").
 
 **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion ·  Lucide React
 
@@ -25,10 +25,12 @@ One-page marketing website for **GoDev** — a digital solutions company targeti
 
 **Animation pattern:** Use inline `initial`/`animate`/`transition` props rather than the `variants` + `custom` pattern — the current framer-motion version has strict TypeScript types that reject the `TargetResolver` variant signature.
 
-**Contact:** `martin@mtcdevs.com` · WhatsApp `+59898682103`
+**Contact:** email and WhatsApp number live in `src/lib/site.ts` (`EMAIL`, `WHATSAPP_NUMBER`, `WHATSAPP_DISPLAY`, `whatsappUrl()`). Change them there only.
 
-**Sections order:** Hero → Problems → Solutions → WhyGoDev → Process → BeforeAfter → Portfolio → LeadMagnet → Contact → Footer + FloatingWhatsApp (fixed overlay)
+**SEO:** metadata and JSON-LD (`ProfessionalService`) in `src/app/layout.tsx`; `src/app/sitemap.ts` and `src/app/robots.ts`.
 
-**Portfolio section** is a placeholder — it's designed to be swapped out with real project cards later.
+**Sections order:** Navbar (fixed) → Hero → Problems → Solutions → Portfolio → WhyGoDev → Process → BeforeAfter → LeadMagnet → Faq → Contact → Footer + FloatingWhatsApp (fixed overlay)
 
-**Contact form** currently simulates submission with a `setTimeout`. Wire up to a real backend/email service (e.g. Resend, Formspree) when ready.
+**Portfolio section** lists real projects (Esponda, DriveOne). Only describe what each site actually does; never invent results or testimonials.
+
+**Contact form** sends through EmailJS (`@emailjs/browser`). The optional phone field is appended to the `message` param, so the EmailJS template needs no change.

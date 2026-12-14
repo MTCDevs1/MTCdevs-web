@@ -7,27 +7,27 @@ import { useRef } from "react";
 const steps = [
   {
     number: "01",
-    title: "We understand your business",
+    title: "Charlamos sobre tu negocio",
     description:
-      "We start with a free consultation to learn about your business, your challenges, and your goals.",
+      "Una primera charla gratis, por WhatsApp o por llamada, para entender qué necesitás.",
   },
   {
     number: "02",
-    title: "We design the right solution",
+    title: "Te proponemos una solución",
     description:
-      "We propose a tailored plan — no generic templates, no unnecessary extras.",
+      "Te pasamos un plan y un presupuesto claros, sin plantillas genéricas ni extras que no precisás.",
   },
   {
     number: "03",
-    title: "We build and implement it",
+    title: "La construimos y la ponemos en marcha",
     description:
-      "We develop and launch your solution with full transparency along the way.",
+      "Te mostramos avances durante el desarrollo y la publicamos cuando estés conforme.",
   },
   {
     number: "04",
-    title: "We support and improve it",
+    title: "Te acompañamos después",
     description:
-      "After launch, we stay involved. Your business grows, and so does your digital solution.",
+      "Después del lanzamiento seguimos disponibles para ajustes y mejoras a medida que tu negocio crece.",
   },
 ];
 
@@ -36,7 +36,7 @@ export default function Process() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="process" className="relative py-28 px-6 overflow-hidden">
+    <section id="process" className="scroll-mt-20 relative py-28 px-6 overflow-hidden">
       <div className="blob w-[400px] h-[400px] bg-indigo-600/10 top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2" />
 
       <div ref={ref} className="relative z-10 max-w-4xl mx-auto">
@@ -46,7 +46,7 @@ export default function Process() {
           transition={{ duration: 0.5 }}
           className="text-indigo-400 text-sm font-semibold uppercase tracking-widest mb-4"
         >
-          How it works
+          Cómo trabajamos
         </motion.p>
 
         <motion.h2
@@ -55,7 +55,7 @@ export default function Process() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold tracking-tight mb-16"
         >
-          Our <span className="gradient-text">process</span>
+          Simple y <span className="gradient-text">sin vueltas</span>
         </motion.h2>
 
         {/* Steps */}

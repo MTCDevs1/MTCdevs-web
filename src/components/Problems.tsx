@@ -8,19 +8,19 @@ import { WifiOff, Clock, ShoppingCartIcon, LayoutDashboard } from "lucide-react"
 const problems = [
   {
     icon: WifiOff,
-    text: "Losing clients because your business isn't online?",
+    text: "Clientes que te buscan en Google o Instagram y no te encuentran",
   },
   {
     icon: Clock,
-    text: "Spending too much time on manual, repetitive tasks?",
+    text: "Horas perdidas contestando las mismas preguntas por WhatsApp",
   },
   {
     icon: ShoppingCartIcon,
-    text: "Missing revenue because you don't sell online?",
+    text: "Ventas que se pierden porque no podés vender ni tomar pedidos online",
   },
   {
     icon: LayoutDashboard,
-    text: "Managing your business without the right systems?",
+    text: "Planillas, papeles y tareas a mano para manejar el negocio",
   },
 ];
 
@@ -40,7 +40,7 @@ export default function Problems() {
           transition={{ duration: 0.5 }}
           className="text-indigo-400 text-sm font-semibold uppercase tracking-widest mb-4"
         >
-          Sound familiar?
+          ¿Te pasa esto?
         </motion.p>
 
         {/* Heading */}
@@ -50,8 +50,8 @@ export default function Problems() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold tracking-tight mb-16 max-w-xl"
         >
-          Are you facing{" "}
-          <span className="gradient-text">these problems?</span>
+          Lo que frena{" "}
+          <span className="gradient-text">a muchos negocios</span>
         </motion.h2>
 
         {/* Problem cards */}
@@ -81,8 +81,8 @@ export default function Problems() {
           transition={{ duration: 0.6, delay: 0.6 }}
           className="mt-12 text-center text-slate-400 text-lg"
         >
-          If any of these sound familiar,{" "}
-          <span className="text-white font-medium">MTCDevs was built for you.</span>
+          Si te sentiste identificado con alguno,{" "}
+          <span className="text-white font-medium">podemos ayudarte.</span>
         </motion.p>
       </div>
     </section>

@@ -3,6 +3,7 @@
 import { Mail, MessageCircle } from "lucide-react";
 import Logo from "./Logo";
 import EmailLink from "./EmailLink";
+import { EMAIL, WHATSAPP_DEFAULT_TEXT, WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/site";
 
 const socialLinks = [
   {
@@ -48,29 +49,29 @@ export default function Footer() {
           <div>
             <Logo size="md" />
             <p className="mt-4 text-slate-500 text-sm leading-relaxed max-w-xs">
-              Digital solutions for real business problems. We build websites,
-              systems, chatbots, and automation — tailored to you.
+              Páginas web, chatbots de WhatsApp y automatizaciones para negocios
+              de Montevideo y todo Uruguay.
             </p>
           </div>
 
           {/* Contact */}
           <div>
             <p className="text-xs text-slate-500 font-semibold uppercase tracking-widest mb-4">
-              Contact
+              Contacto
             </p>
             <div className="flex flex-col gap-3">
               <EmailLink className="flex items-center gap-2 text-slate-400 hover:text-white text-sm transition-colors">
                 <Mail size={14} className="text-indigo-400" />
-                martin@mtcdevs.com
+                {EMAIL}
               </EmailLink>
               <a
-                href="https://wa.me/59898682103"
+                href={whatsappUrl(WHATSAPP_DEFAULT_TEXT)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-slate-400 hover:text-white text-sm transition-colors"
               >
                 <MessageCircle size={14} className="text-green-400" />
-                +598 98 682 103
+                {WHATSAPP_DISPLAY}
               </a>
             </div>
           </div>
@@ -78,7 +79,7 @@ export default function Footer() {
           {/* Social */}
           <div>
             <p className="text-xs text-slate-500 font-semibold uppercase tracking-widest mb-4">
-              Follow us
+              Seguinos
             </p>
             <div className="flex flex-col gap-3">
               {socialLinks.map((s) => (
@@ -103,20 +104,20 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-slate-800/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-600 text-xs">
-            © {new Date().getFullYear()} MTCDevs. All rights reserved.
+            © {new Date().getFullYear()} MTCDevs. Todos los derechos reservados.
           </p>
           <div className="flex items-center gap-5">
             <a
               href="/privacy"
               className="text-slate-600 hover:text-slate-400 text-xs transition-colors"
             >
-              Privacy Policy
+              Política de privacidad
             </a>
             <a
               href="/terms"
               className="text-slate-600 hover:text-slate-400 text-xs transition-colors"
             >
-              Terms of Service
+              Términos y condiciones
             </a>
           </div>
         </div>

@@ -8,21 +8,21 @@ import { Target, Users, TrendingUp } from "lucide-react";
 const reasons = [
   {
     icon: Target,
-    title: "Focused on real results",
+    title: "Hablás con quien lo hace",
     description:
-      "We measure success by the impact on your business — not just by what we shipped.",
+      "Sin intermediarios ni call centers: tratás directo con el desarrollador que construye tu solución.",
   },
   {
     icon: Users,
-    title: "Personalized approach",
+    title: "Hecho a tu medida",
     description:
-      "Every project is different. We take the time to understand your business before we build anything.",
+      "Antes de escribir una línea de código, entendemos cómo funciona tu negocio y qué necesitás de verdad.",
   },
   {
     icon: TrendingUp,
-    title: "Accessible solutions",
+    title: "Precios accesibles",
     description:
-      "Premium digital work doesn't have to cost a fortune. We make it accessible for growing businesses.",
+      "Un trabajo profesional no tiene por qué costar una fortuna. Trabajamos con negocios chicos y en crecimiento.",
   },
 ];
 
@@ -41,7 +41,7 @@ export default function WhyGoDev() {
           transition={{ duration: 0.5 }}
           className="text-indigo-400 text-sm font-semibold uppercase tracking-widest mb-4"
         >
-          Our approach
+          Por qué elegirnos
         </motion.p>
 
         <motion.h2
@@ -50,7 +50,7 @@ export default function WhyGoDev() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold tracking-tight mb-16 max-w-lg"
         >
-          Why <span className="gradient-text">MTCDevs?</span>
+          ¿Por qué <span className="gradient-text">MTCDevs?</span>
         </motion.h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

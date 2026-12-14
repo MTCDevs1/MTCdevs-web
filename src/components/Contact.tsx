@@ -6,21 +6,23 @@ import { useRef, useState } from "react";
 import { Mail, Send, CheckCircle2, MessageCircle } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import EmailLink from "./EmailLink";
+import { EMAIL, WHATSAPP_DEFAULT_TEXT, WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/site";
 
 const EMAILJS_SERVICE_ID = "service_8j5p7qk";
 const EMAILJS_TEMPLATE_ID = "template_ntubwx9";
 const EMAILJS_PUBLIC_KEY = "hBLgwkK27BOo8Xch2";
 
 const businessTypes = [
-  "Retail / Physical store",
-  "Restaurant / Food & Beverage",
-  "Professional Services",
-  "Healthcare / Wellness",
-  "E-commerce / Online Business",
-  "Real Estate",
-  "Education",
-  "Technology / Startup",
-  "Other",
+  "Comercio / Local a la calle",
+  "Restaurante, cafetería o panadería",
+  "Servicios profesionales",
+  "Salud y bienestar",
+  "Tienda online",
+  "Inmobiliaria",
+  "Educación",
+  "Automotora",
+  "Tecnología / Startup",
+  "Otro",
 ];
 
 export default function Contact() {
@@ -30,6 +32,7 @@ export default function Contact() {
   const [form, setForm] = useState({
     name: "",
     email: "",
+    phone: "",
     businessType: "",
     message: "",
   });
@@ -57,7 +60,9 @@ export default function Contact() {
           name: form.name,
           email: form.email,
           business_type: form.businessType || "—",
-          message: form.message,
+          message: form.phone
+            ? `${form.message}\n\nWhatsApp / teléfono: ${form.phone}`
+            : form.message,
         },
         EMAILJS_PUBLIC_KEY
       );
@@ -73,7 +78,7 @@ export default function Contact() {
     "w-full rounded-xl border border-slate-700/80 bg-white/[0.04] px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/30 transition-all duration-200";
 
   return (
-    <section id="contact" className="relative py-28 px-6 overflow-hidden">
+    <section id="contact" className="scroll-mt-20 relative py-28 px-6 overflow-hidden">
       <div className="blob w-[500px] h-[500px] bg-indigo-700/10 top-0 left-1/2 -translate-x-1/2" />
 
       <div ref={ref} className="relative z-10 max-w-5xl mx-auto">
@@ -83,7 +88,7 @@ export default function Contact() {
           transition={{ duration: 0.5 }}
           className="text-indigo-400 text-sm font-semibold uppercase tracking-widest mb-4"
         >
-          Get in touch
+          Contacto
         </motion.p>
 
         <motion.h2
@@ -92,8 +97,8 @@ export default function Contact() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold tracking-tight mb-5"
         >
-          Let&apos;s talk about{" "}
-          <span className="gradient-text">your project</span>
+          Contanos sobre{" "}
+          <span className="gradient-text">tu negocio</span>
         </motion.h2>
 
         <motion.p
@@ -102,8 +107,8 @@ export default function Contact() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="text-slate-400 text-lg mb-14 max-w-lg"
         >
-          Fill out the form and we&apos;ll get back to you shortly. Or reach
-          out directly — we&apos;re easy to talk to.
+          Completá el formulario o escribinos directo por WhatsApp. La
+          primera charla es gratis y sin compromiso.
         </motion.p>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
@@ -127,10 +132,10 @@ export default function Contact() {
                   />
                 </motion.div>
                 <h3 className="text-white text-2xl font-semibold mb-3">
-                  Message sent!
+                  ¡Mensaje enviado!
                 </h3>
                 <p className="text-slate-400 max-w-xs">
-                  Thanks, we&apos;ll get back to you soon.
+                  Gracias. Te respondemos en menos de 24 horas.
                 </p>
               </div>
             ) : (
@@ -138,13 +143,13 @@ export default function Contact() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs text-slate-500 mb-1.5 ml-1">
-                      Name
+                      Nombre
                     </label>
                     <input
                       type="text"
                       name="name"
                       required
-                      placeholder="Your name"
+                      placeholder="Tu nombre"
                       value={form.name}
                       onChange={handleChange}
                       className={inputClass}
@@ -158,7 +163,7 @@ export default function Contact() {
                       type="email"
                       name="email"
                       required
-                      placeholder="you@company.com"
+                      placeholder="tu@email.com"
                       value={form.email}
                       onChange={handleChange}
                       className={inputClass}
@@ -166,9 +171,23 @@ export default function Contact() {
                   </div>
                 </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs text-slate-500 mb-1.5 ml-1">
-                    Business type
+                    WhatsApp o teléfono (opcional)
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="09X XXX XXX"
+                    value={form.phone}
+                    onChange={handleChange}
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-slate-500 mb-1.5 ml-1">
+                    Rubro
                   </label>
                   <select
                     name="businessType"
@@ -177,7 +196,7 @@ export default function Contact() {
                     className={`${inputClass} cursor-pointer`}
                   >
                     <option value="" disabled>
-                      Select your industry
+                      Elegí tu rubro
                     </option>
                     {businessTypes.map((t) => (
                       <option
@@ -190,16 +209,17 @@ export default function Contact() {
                     ))}
                   </select>
                 </div>
+                </div>
 
                 <div>
                   <label className="block text-xs text-slate-500 mb-1.5 ml-1">
-                    Message
+                    ¿Qué necesitás?
                   </label>
                   <textarea
                     name="message"
                     required
                     rows={5}
-                    placeholder="Tell us about your business and what you need..."
+                    placeholder="Contanos a qué se dedica tu negocio y qué te gustaría resolver..."
                     value={form.message}
                     onChange={handleChange}
                     className={`${inputClass} resize-none`}
@@ -208,7 +228,7 @@ export default function Contact() {
 
                 {error && (
                   <p className="text-red-400 text-sm text-center">
-                    Something went wrong. Please try again or email us directly.
+                    No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.
                   </p>
                 )}
 
@@ -220,11 +240,11 @@ export default function Contact() {
                   {loading ? (
                     <>
                       <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      Sending...
+                      Enviando...
                     </>
                   ) : (
                     <>
-                      Send message
+                      Enviar mensaje
                       <Send
                         size={14}
                         className="group-hover:translate-x-0.5 transition-transform"
@@ -251,14 +271,14 @@ export default function Contact() {
               <div>
                 <p className="text-xs text-slate-500 mb-0.5">Email</p>
                 <p className="text-slate-200 text-sm font-medium">
-                  martin@mtcdevs.com
+                  {EMAIL}
                 </p>
               </div>
             </EmailLink>
 
             {/* WhatsApp */}
             <a
-              href="https://wa.me/59898682103"
+              href={whatsappUrl(WHATSAPP_DEFAULT_TEXT)}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-4 rounded-2xl border border-slate-800/80 bg-white/[0.025] p-5 hover:border-green-500/40 hover:bg-white/[0.04] transition-all duration-200"
@@ -269,10 +289,10 @@ export default function Contact() {
               <div>
                 <p className="text-xs text-slate-500 mb-0.5">WhatsApp</p>
                 <p className="text-slate-200 text-sm font-medium">
-                  +598 98 682 103
+                  {WHATSAPP_DISPLAY}
                 </p>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Available for quick questions
+                  La forma más rápida de hablar con nosotros
                 </p>
               </div>
             </a>
@@ -280,9 +300,9 @@ export default function Contact() {
             {/* Availability note */}
             <div className="rounded-2xl border border-slate-800/40 bg-white/[0.015] p-5">
               <p className="text-slate-500 text-xs leading-relaxed">
-                We typically respond within{" "}
-                <span className="text-slate-300">24 hours</span>. For urgent
-                matters, WhatsApp is the fastest way to reach us.
+                Respondemos en menos de{" "}
+                <span className="text-slate-300">24 horas</span>. Si es
+                urgente, WhatsApp es la vía más rápida.
               </p>
             </div>
           </motion.div>

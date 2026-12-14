@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Logo from "@/components/Logo";
+import { EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — MTCDevs",
+  title: "Política de privacidad | MTCDevs",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
@@ -12,40 +14,35 @@ export default function PrivacyPage() {
         <div className="mb-10">
           <Logo size="md" />
         </div>
-        <h1 className="text-3xl font-bold text-white mb-6">Privacy Policy</h1>
-        <p className="text-slate-400 text-sm mb-8">Last updated: {new Date().getFullYear()}</p>
+        <h1 className="text-3xl font-bold text-white mb-6">Política de privacidad</h1>
+        <p className="text-slate-400 text-sm mb-8">Última actualización: {new Date().getFullYear()}</p>
 
-        <div className="prose prose-invert prose-sm max-w-none space-y-6 text-slate-400 leading-relaxed">
+        <div className="space-y-6 text-slate-400 leading-relaxed text-sm">
           <p>
-            MTCDevs (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting your privacy.
-            This Privacy Policy explains how we collect, use, and safeguard your
-            information when you visit our website or contact us.
+            En MTCDevs cuidamos tu privacidad. Esta política explica qué datos
+            recopilamos cuando visitás este sitio o te comunicás con nosotros, y
+            cómo los usamos.
           </p>
 
-          <h2 className="text-white text-lg font-semibold mt-8 mb-3">Information We Collect</h2>
+          <h2 className="text-white text-lg font-semibold mt-8 mb-3">Qué datos recopilamos</h2>
           <p>
-            We may collect information you provide directly to us, such as your
-            name, email address, business type, and any messages you send through
-            our contact form.
+            Los datos que nos das directamente, por ejemplo tu nombre, email,
+            teléfono, rubro y los mensajes que nos enviás por el formulario de
+            contacto, por WhatsApp o por email.
           </p>
 
-          <h2 className="text-white text-lg font-semibold mt-8 mb-3">How We Use Your Information</h2>
+          <h2 className="text-white text-lg font-semibold mt-8 mb-3">Para qué los usamos</h2>
           <p>
-            We use the information we collect to respond to your inquiries,
-            provide our services, and improve our website. We do not sell or
-            share your personal information with third parties for marketing
-            purposes.
+            Los usamos para responder tus consultas, prestarte nuestros servicios
+            y mejorar este sitio. No vendemos ni compartimos tus datos personales
+            con terceros con fines comerciales.
           </p>
 
-          <h2 className="text-white text-lg font-semibold mt-8 mb-3">Contact</h2>
+          <h2 className="text-white text-lg font-semibold mt-8 mb-3">Contacto</h2>
           <p>
-            If you have any questions about this Privacy Policy, please contact
-            us at{" "}
-            <a
-              href="mailto:martin@mtcdevs.com"
-              className="text-indigo-400 hover:text-indigo-300"
-            >
-              martin@mtcdevs.com
+            Si tenés preguntas sobre esta política, escribinos a{" "}
+            <a href={`mailto:${EMAIL}`} className="text-indigo-400 hover:text-indigo-300">
+              {EMAIL}
             </a>
             .
           </p>
@@ -53,7 +50,7 @@ export default function PrivacyPage() {
 
         <div className="mt-12">
           <a href="/" className="text-indigo-400 hover:text-indigo-300 text-sm transition-colors">
-            ← Back to home
+            ← Volver al inicio
           </a>
         </div>
       </div>

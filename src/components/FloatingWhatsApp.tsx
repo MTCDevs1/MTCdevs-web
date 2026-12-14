@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { X, MessageCircle } from "lucide-react";
+import { WHATSAPP_DEFAULT_TEXT, whatsappUrl } from "@/lib/site";
 
 export default function FloatingWhatsApp() {
   const [showTooltip, setShowTooltip] = useState(false);
@@ -21,6 +22,7 @@ export default function FloatingWhatsApp() {
           >
             <button
               onClick={() => setShowTooltip(false)}
+              aria-label="Cerrar"
               className="absolute top-2 right-2 text-slate-500 hover:text-slate-300 transition-colors"
             >
               <X size={12} />
@@ -31,7 +33,7 @@ export default function FloatingWhatsApp() {
             <div>
               <p className="text-white text-xs font-semibold mb-0.5">MTCDevs</p>
               <p className="text-slate-400 text-xs leading-relaxed">
-                Hi! Ready to chat about your project? 👋
+                ¡Hola! ¿Te ayudamos con tu negocio? Escribinos 👋
               </p>
             </div>
           </motion.div>
@@ -40,7 +42,8 @@ export default function FloatingWhatsApp() {
 
       {/* Button */}
       <motion.a
-        href="https://wa.me/59898682103?text=Hi%2C%20I%27m%20interested%20in%20learning%20more%20about%20MTCDevs%27%20services"
+        href={whatsappUrl(WHATSAPP_DEFAULT_TEXT)}
+        aria-label="Escribinos por WhatsApp"
         target="_blank"
         rel="noopener noreferrer"
         className="relative flex items-center justify-center w-14 h-14 rounded-full bg-green-500 hover:bg-green-400 shadow-lg shadow-green-500/30 transition-all duration-200"

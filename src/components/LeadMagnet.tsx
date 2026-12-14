@@ -4,14 +4,11 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Search, ArrowRight } from "lucide-react";
+import { whatsappUrl } from "@/lib/site";
 
 export default function LeadMagnet() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
-
-  const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <section id="audit" className="relative py-20 px-6 overflow-hidden">
@@ -38,29 +35,32 @@ export default function LeadMagnet() {
             {/* Text */}
             <div className="flex-1">
               <span className="text-indigo-400 text-xs font-semibold uppercase tracking-widest mb-3 block">
-                Free offer
+                Gratis
               </span>
               <h2 className="text-2xl md:text-4xl font-bold text-white mb-3">
-                Free Website Audit
+                Diagnóstico gratis de tu negocio online
               </h2>
               <p className="text-slate-400 leading-relaxed max-w-lg">
-                We analyze your current digital presence and show you exactly
-                how your business can improve online — no strings attached.
+                Mandanos el nombre de tu negocio o tu web actual. Revisamos cómo te
+                encuentran hoy en internet y te decimos qué mejorar, sin costo y
+                sin compromiso.
               </p>
             </div>
 
             {/* CTA */}
             <div className="flex-shrink-0">
-              <button
-                onClick={scrollToContact}
+              <a
+                href={whatsappUrl("Hola, quiero el diagnóstico gratis de mi negocio. Mi negocio es: ")}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group flex items-center gap-2 rounded-xl bg-white text-slate-900 hover:bg-slate-100 px-7 py-3.5 text-sm font-semibold transition-all duration-200 hover:scale-105"
               >
-                Get your free audit
+                Pedir mi diagnóstico
                 <ArrowRight
                   size={15}
                   className="group-hover:translate-x-0.5 transition-transform"
                 />
-              </button>
+              </a>
             </div>
           </div>
         </motion.div>

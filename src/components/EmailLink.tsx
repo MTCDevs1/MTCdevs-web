@@ -2,9 +2,10 @@
 
 import type { MouseEvent, ReactNode } from "react";
 
-const EMAIL = "martin@mtcdevs.com";
-const SUBJECT = "Project inquiry";
-const BODY = "Hi Martin,\n\nI'd like to talk about a project:\n\n";
+import { EMAIL } from "@/lib/site";
+
+const SUBJECT = "Consulta desde la web";
+const BODY = "Hola Martin,\n\nQuería consultar por mi negocio:\n\n";
 
 const mailtoUrl = `mailto:${EMAIL}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(BODY)}`;
 const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(BODY)}`;

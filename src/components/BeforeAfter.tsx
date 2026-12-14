@@ -6,19 +6,19 @@ import { useRef } from "react";
 import { X, Check } from "lucide-react";
 
 const before = [
-  "Manual, time-consuming work",
-  "Little or no online presence",
-  "Disorganized internal processes",
-  "Missed opportunities and leads",
-  "Disconnected tools and systems",
+  "Tareas a mano que te comen el día",
+  "Poca o ninguna presencia en internet",
+  "Información desordenada en papeles y planillas",
+  "Consultas que quedan sin responder",
+  "Herramientas que no se hablan entre sí",
 ];
 
 const after = [
-  "Automated, efficient workflows",
-  "Strong digital presence",
-  "Clear and organized operations",
-  "More visibility, more clients",
-  "Everything connected and working together",
+  "Tareas repetitivas automatizadas",
+  "Una web profesional que te representa",
+  "Todo ordenado en un solo lugar",
+  "Consultas respondidas a cualquier hora",
+  "Herramientas conectadas y funcionando juntas",
 ];
 
 export default function BeforeAfter() {
@@ -36,7 +36,7 @@ export default function BeforeAfter() {
           transition={{ duration: 0.5 }}
           className="text-indigo-400 text-sm font-semibold uppercase tracking-widest mb-4"
         >
-          The transformation
+          El cambio
         </motion.p>
 
         <motion.h2
@@ -45,8 +45,8 @@ export default function BeforeAfter() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold tracking-tight mb-16"
         >
-          Before vs{" "}
-          <span className="gradient-text">After MTCDevs</span>
+          Antes y{" "}
+          <span className="gradient-text">después</span>
         </motion.h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -61,7 +61,7 @@ export default function BeforeAfter() {
               <div className="w-8 h-8 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
                 <X size={14} className="text-red-400" />
               </div>
-              <h3 className="text-slate-400 font-semibold text-lg">Before</h3>
+              <h3 className="text-slate-400 font-semibold text-lg">Antes</h3>
             </div>
             <ul className="flex flex-col gap-4">
               {before.map((item, i) => (
@@ -95,7 +95,7 @@ export default function BeforeAfter() {
                   <Check size={14} className="text-indigo-400" />
                 </div>
                 <h3 className="text-white font-semibold text-lg">
-                  After MTCDevs
+                  Después
                 </h3>
               </div>
               <ul className="flex flex-col gap-4">

@@ -3,51 +3,52 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import {
-  Globe,
-  ShoppingBag,
-  Cpu,
-  Zap,
-  Bot,
-  Link2,
-} from "lucide-react";
+import { Globe, Bot, Cpu, Check, ArrowRight } from "lucide-react";
+import { whatsappUrl } from "@/lib/site";
 
 const solutions = [
   {
     icon: Globe,
-    title: "Business Websites",
+    title: "Página web para tu negocio",
+    forWho: "Comercios, locales de comida, profesionales y servicios.",
     description:
-      "Professional, fast websites that represent your brand and attract more clients.",
-  },
-  {
-    icon: ShoppingBag,
-    title: "E-commerce",
-    description:
-      "Sell your products or services online with a clean, conversion-focused store.",
-  },
-  {
-    icon: Cpu,
-    title: "Custom Systems",
-    description:
-      "Internal tools and management systems built specifically around how your business works.",
-  },
-  {
-    icon: Zap,
-    title: "Process Automation",
-    description:
-      "Eliminate repetitive manual work and let your team focus on what matters.",
+      "Una web propia, rápida y clara, para que quien te busca te encuentre y te escriba.",
+    includes: [
+      "Diseño a medida, pensado primero para el celular",
+      "Botón de WhatsApp, mapa, horarios y datos de contacto",
+      "Preparada para aparecer en Google",
+      "Opción de catálogo o tienda online",
+    ],
+    message: "Hola, quiero consultar por una página web para mi negocio.",
+    featured: true,
   },
   {
     icon: Bot,
-    title: "Chatbots",
+    title: "Chatbot de WhatsApp con IA",
+    forWho: "Negocios que reciben muchas consultas repetidas.",
     description:
-      "AI-powered assistants that handle customer queries and leads 24/7.",
+      "Un asistente que contesta precios, horarios y preguntas frecuentes las 24 horas, y te pasa al cliente cuando hace falta una persona.",
+    includes: [
+      "Responde con la información de tu negocio",
+      "Toma datos de clientes interesados",
+      "Te avisa cuando una consulta necesita que la atiendas vos",
+    ],
+    message: "Hola, quiero consultar por un chatbot de WhatsApp para mi negocio.",
+    featured: false,
   },
   {
-    icon: Link2,
-    title: "Tool Integrations",
+    icon: Cpu,
+    title: "Sistemas y automatizaciones a medida",
+    forWho: "Negocios que manejan todo con planillas, papeles o a mano.",
     description:
-      "Connect your existing tools so data flows smoothly and nothing falls through the cracks.",
+      "Herramientas internas, reservas, stock o reportes, y conexión entre las herramientas que ya usás.",
+    includes: [
+      "Sistemas de gestión pensados para cómo trabajás",
+      "Automatización de tareas repetitivas",
+      "Integraciones entre tus herramientas",
+    ],
+    message: "Hola, quiero consultar por un sistema o una automatización para mi negocio.",
+    featured: false,
   },
 ];
 
@@ -56,8 +57,7 @@ export default function Solutions() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="solutions" className="relative py-28 px-6 overflow-hidden">
-      {/* Background accent */}
+    <section id="solutions" className="relative py-28 px-6 overflow-hidden scroll-mt-20">
       <div className="blob w-[500px] h-[500px] bg-indigo-700/10 top-1/2 -translate-y-1/2 left-[-100px]" />
 
       <div ref={ref} className="relative z-10 max-w-6xl mx-auto">
@@ -67,53 +67,79 @@ export default function Solutions() {
           transition={{ duration: 0.5 }}
           className="text-indigo-400 text-sm font-semibold uppercase tracking-widest mb-4"
         >
-          What we do
+          Servicios
         </motion.p>
 
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-3xl md:text-5xl font-bold tracking-tight mb-4 max-w-xl"
+          className="text-3xl md:text-5xl font-bold tracking-tight mb-4 max-w-2xl"
         >
-          How we <span className="gradient-text">help</span>
+          Lo que hacemos <span className="gradient-text">por tu negocio</span>
         </motion.h2>
 
         <motion.p
           initial={{ opacity: 0, y: 15 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-slate-400 text-lg mb-16 max-w-lg"
+          className="text-slate-400 text-lg mb-16 max-w-xl"
         >
-          We don&apos;t do everything. We focus on the digital solutions that
-          actually move your business forward.
+          No hacemos de todo. Nos enfocamos en lo que trae clientes y te ahorra
+          tiempo.
         </motion.p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {solutions.map((s, i) => (
             <motion.div
-              key={i}
+              key={s.title}
               initial={{ opacity: 0, y: 35 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.55, delay: 0.1 + i * 0.08 }}
-              className="group relative rounded-2xl border border-slate-800/80 bg-white/[0.025] p-7 hover:border-indigo-500/40 hover:bg-white/[0.045] transition-all duration-300 overflow-hidden"
+              transition={{ duration: 0.55, delay: 0.1 + i * 0.1 }}
+              className={`group relative flex flex-col rounded-2xl border p-7 transition-all duration-300 overflow-hidden ${
+                s.featured
+                  ? "border-indigo-500/50 bg-indigo-500/[0.06] glow-violet"
+                  : "border-slate-800/80 bg-white/[0.025] hover:border-indigo-500/40 hover:bg-white/[0.045]"
+              }`}
             >
-              {/* Corner glow on hover */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-                <div className="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl" />
-              </div>
+              {s.featured && (
+                <span className="absolute top-5 right-5 rounded-full bg-indigo-500/20 border border-indigo-500/40 px-3 py-1 text-[11px] font-semibold text-indigo-200">
+                  Ideal para empezar
+                </span>
+              )}
 
-              <div className="relative z-10">
-                <div className="mb-4 flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 group-hover:bg-indigo-500/20 transition-colors duration-300">
-                  <s.icon size={22} className="text-indigo-400" />
-                </div>
-                <h3 className="text-white font-semibold text-lg mb-2">
-                  {s.title}
-                </h3>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  {s.description}
-                </p>
+              <div className="mb-5 flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
+                <s.icon size={22} className="text-indigo-400" />
               </div>
+              <h3 className="text-white font-semibold text-xl mb-2 pr-20">
+                {s.title}
+              </h3>
+              <p className="text-slate-400 text-sm leading-relaxed mb-4">
+                {s.description}
+              </p>
+              <p className="text-xs text-slate-500 mb-5">
+                <span className="text-slate-300 font-medium">Ideal para: </span>
+                {s.forWho}
+              </p>
+
+              <ul className="flex flex-col gap-2.5 mb-7">
+                {s.includes.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-slate-300">
+                    <Check size={15} className="text-indigo-400 flex-shrink-0 mt-0.5" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={whatsappUrl(s.message)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-300 hover:text-white transition-colors"
+              >
+                Consultar por esto
+                <ArrowRight size={14} />
+              </a>
             </motion.div>
           ))}
         </div>
