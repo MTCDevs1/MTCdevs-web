@@ -52,6 +52,10 @@ const es = {
     featuredBadge: "Ideal para empezar",
     idealFor: "Ideal para: ",
     cta: "Consultar por esto",
+    monthly: "por mes",
+    launchBadge: "Precio de lanzamiento",
+    pricesNote:
+      "Precios de lanzamiento en dólares. Podés pagar en pesos al cambio del día. La cuota mensual incluye hosting, dominio, cambios chicos y soporte.",
     items: [
       {
         title: "Página web para tu negocio",
@@ -62,22 +66,30 @@ const es = {
           "Diseño a medida, pensado primero para el celular",
           "Botón de WhatsApp, mapa, horarios y datos de contacto",
           "Preparada para aparecer en Google",
-          "Opción de catálogo o tienda online",
         ],
+        price: "USD 300",
+        pricePrefix: "",
+        priceMonthly: "+ USD 25",
+        priceNote: "Catálogo o tienda online: se cotiza aparte.",
         message: "Hola, quiero consultar por una página web para mi negocio.",
         featured: true,
       },
       {
-        title: "Chatbot de WhatsApp con IA",
+        title: "Página web + chatbot de WhatsApp con IA",
         forWho: "Negocios que reciben muchas consultas repetidas.",
         description:
           "Un asistente que contesta precios, horarios y preguntas frecuentes las 24 horas, y te pasa al cliente cuando hace falta una persona.",
         includes: [
+          "Todo lo de la página web",
           "Responde con la información de tu negocio",
           "Toma datos de clientes interesados",
           "Te avisa cuando una consulta necesita que la atiendas vos",
         ],
-        message: "Hola, quiero consultar por un chatbot de WhatsApp para mi negocio.",
+        price: "USD 700",
+        pricePrefix: "",
+        priceMonthly: "+ USD 59",
+        priceNote: "Los mensajes de WhatsApp que cobra Meta se pagan aparte, según el uso.",
+        message: "Hola, quiero consultar por una página web con chatbot de WhatsApp para mi negocio.",
         featured: false,
       },
       {
@@ -90,6 +102,10 @@ const es = {
           "Automatización de tareas repetitivas",
           "Integraciones entre tus herramientas",
         ],
+        price: "USD 500",
+        pricePrefix: "Desde",
+        priceMonthly: "",
+        priceNote: "Presupuesto cerrado según lo que necesites.",
         message: "Hola, quiero consultar por un sistema o una automatización para mi negocio.",
         featured: false,
       },
@@ -211,7 +227,7 @@ const es = {
     items: [
       {
         q: "¿Cuánto cuesta?",
-        a: "Depende de lo que necesites. En la primera charla, que es gratis, vemos qué querés lograr y te pasamos un presupuesto claro antes de empezar.",
+        a: "Con los precios de lanzamiento, la página web sale USD 300 y la web con chatbot de WhatsApp USD 700, más una cuota mensual de USD 25 o USD 59 que incluye hosting, dominio, cambios chicos y soporte. Las automatizaciones y sistemas arrancan en USD 500 y te pasamos un presupuesto cerrado antes de empezar. Podés pagar en pesos al cambio del día.",
       },
       {
         q: "¿Necesito saber de tecnología?",
@@ -382,6 +398,10 @@ const en: Content = {
     featuredBadge: "Best place to start",
     idealFor: "Ideal for: ",
     cta: "Ask about this",
+    monthly: "per month",
+    launchBadge: "Launch price",
+    pricesNote:
+      "Launch prices in US dollars. The monthly fee covers hosting, domain, small changes and support.",
     items: [
       {
         title: "A website for your business",
@@ -392,22 +412,30 @@ const en: Content = {
           "Custom design, built mobile-first",
           "WhatsApp button, map, opening hours and contact details",
           "Ready to show up on Google",
-          "Optional catalog or online store",
         ],
+        price: "USD 300",
+        pricePrefix: "",
+        priceMonthly: "+ USD 25",
+        priceNote: "Catalog or online store: quoted separately.",
         message: "Hi, I'd like to ask about a website for my business.",
         featured: true,
       },
       {
-        title: "AI WhatsApp chatbot",
+        title: "Website + AI WhatsApp chatbot",
         forWho: "Businesses that get lots of repeat questions.",
         description:
           "An assistant that answers prices, opening hours and common questions 24/7, and hands the customer over to you when a person is needed.",
         includes: [
+          "Everything in the website package",
           "Answers with your business's own information",
           "Collects details from interested customers",
           "Lets you know when a conversation needs you",
         ],
-        message: "Hi, I'd like to ask about a WhatsApp chatbot for my business.",
+        price: "USD 700",
+        pricePrefix: "",
+        priceMonthly: "+ USD 59",
+        priceNote: "WhatsApp message fees charged by Meta are billed separately, based on usage.",
+        message: "Hi, I'd like to ask about a website with a WhatsApp chatbot for my business.",
         featured: false,
       },
       {
@@ -420,6 +448,10 @@ const en: Content = {
           "Automation of repetitive tasks",
           "Integrations between your tools",
         ],
+        price: "USD 500",
+        pricePrefix: "From",
+        priceMonthly: "",
+        priceNote: "Fixed quote based on what you need.",
         message: "Hi, I'd like to ask about a custom system or automation for my business.",
         featured: false,
       },
@@ -541,7 +573,7 @@ const en: Content = {
     items: [
       {
         q: "How much does it cost?",
-        a: "It depends on what you need. In the first call, which is free, we look at what you want to achieve and send you a clear quote before we start.",
+        a: "At our launch prices, a website is USD 300 and a website with a WhatsApp chatbot is USD 700, plus a monthly fee of USD 25 or USD 59 that covers hosting, domain, small changes and support. Automation and custom systems start at USD 500, and you get a fixed quote before we start.",
       },
       {
         q: "Do I need to know anything about technology?",

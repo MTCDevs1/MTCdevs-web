@@ -90,11 +90,29 @@ export default function Solutions() {
                 ))}
               </ul>
 
+              <div className="mt-auto mb-6 rounded-xl border border-slate-800/80 bg-white/[0.03] p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-indigo-300 mb-1.5">
+                  {t.launchBadge}
+                </p>
+                <p className="text-white">
+                  {s.pricePrefix && (
+                    <span className="text-sm text-slate-400 mr-1.5">{s.pricePrefix}</span>
+                  )}
+                  <span className="text-2xl font-bold">{s.price}</span>
+                  {s.priceMonthly && (
+                    <span className="text-sm text-slate-300 ml-1.5">
+                      {s.priceMonthly} {t.monthly}
+                    </span>
+                  )}
+                </p>
+                <p className="text-xs text-slate-500 mt-1.5">{s.priceNote}</p>
+              </div>
+
               <a
                 href={whatsappUrl(s.message)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-300 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-300 hover:text-white transition-colors"
               >
                 {t.cta}
                 <ArrowRight size={14} />
@@ -103,6 +121,15 @@ export default function Solutions() {
             );
           })}
         </div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="text-slate-500 text-sm mt-8 text-center"
+        >
+          {t.pricesNote}
+        </motion.p>
       </div>
     </section>
   );
