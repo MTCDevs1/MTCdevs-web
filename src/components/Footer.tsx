@@ -3,7 +3,8 @@
 import { Mail, MessageCircle } from "lucide-react";
 import Logo from "./Logo";
 import EmailLink from "./EmailLink";
-import { EMAIL, WHATSAPP_DEFAULT_TEXT, WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/site";
+import { EMAIL, WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/site";
+import { useContent } from "./LangProvider";
 
 const socialLinks = [
   {
@@ -39,6 +40,8 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const c = useContent();
+  const t = c.footer;
   return (
     <footer className="relative border-t border-slate-800/60 py-14 px-6 overflow-hidden">
       <div className="blob w-[300px] h-[300px] bg-indigo-700/5 bottom-0 left-1/2 -translate-x-1/2" />
@@ -49,15 +52,14 @@ export default function Footer() {
           <div>
             <Logo size="md" />
             <p className="mt-4 text-slate-500 text-sm leading-relaxed max-w-xs">
-              Páginas web, chatbots de WhatsApp y automatizaciones para negocios
-              de Montevideo y todo Uruguay.
+              {t.tagline}
             </p>
           </div>
 
           {/* Contact */}
           <div>
             <p className="text-xs text-slate-500 font-semibold uppercase tracking-widest mb-4">
-              Contacto
+              {t.contact}
             </p>
             <div className="flex flex-col gap-3">
               <EmailLink className="flex items-center gap-2 text-slate-400 hover:text-white text-sm transition-colors">
@@ -65,7 +67,7 @@ export default function Footer() {
                 {EMAIL}
               </EmailLink>
               <a
-                href={whatsappUrl(WHATSAPP_DEFAULT_TEXT)}
+                href={whatsappUrl(c.whatsappDefault)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-slate-400 hover:text-white text-sm transition-colors"
@@ -79,7 +81,7 @@ export default function Footer() {
           {/* Social */}
           <div>
             <p className="text-xs text-slate-500 font-semibold uppercase tracking-widest mb-4">
-              Seguinos
+              {t.follow}
             </p>
             <div className="flex flex-col gap-3">
               {socialLinks.map((s) => (
@@ -104,20 +106,20 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-slate-800/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-600 text-xs">
-            © {new Date().getFullYear()} MTCDevs. Todos los derechos reservados.
+            © {new Date().getFullYear()} MTCDevs. {t.rights}
           </p>
           <div className="flex items-center gap-5">
             <a
-              href="/privacy"
+              href={c.legal.privacy}
               className="text-slate-600 hover:text-slate-400 text-xs transition-colors"
             >
-              Política de privacidad
+              {t.privacy}
             </a>
             <a
-              href="/terms"
+              href={c.legal.terms}
               className="text-slate-600 hover:text-slate-400 text-xs transition-colors"
             >
-              Términos y condiciones
+              {t.terms}
             </a>
           </div>
         </div>

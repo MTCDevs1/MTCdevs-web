@@ -3,19 +3,53 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
-import { WHATSAPP_DEFAULT_TEXT, whatsappUrl } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
+import { useContent, useLang } from "./LangProvider";
+import { LANG_PREF_KEY } from "./LanguageRedirect";
 
-const links = [
-  { href: "#solutions", label: "Servicios" },
-  { href: "#portfolio", label: "Trabajos" },
-  { href: "#process", label: "Cómo trabajamos" },
-  { href: "#faq", label: "Preguntas" },
-  { href: "#contact", label: "Contacto" },
-];
+function LangSwitch({ className = "" }: { className?: string }) {
+  const lang = useLang();
+  const remember = (l: "es" | "en") => {
+    try {
+      localStorage.setItem(LANG_PREF_KEY, l);
+    } catch {
+      // storage unavailable: the link still works
+    }
+  };
+  const item = (l: "es" | "en", href: string, label: string) =>
+    lang === l ? (
+      <span className="text-white font-semibold" aria-current="true">
+        {label}
+      </span>
+    ) : (
+      <a
+        href={href}
+        hrefLang={l}
+        lang={l}
+        onClick={() => remember(l)}
+        className="text-slate-500 hover:text-white transition-colors"
+      >
+        {label}
+      </a>
+    );
+
+  return (
+    <div
+      className={`flex items-center gap-1.5 text-sm ${className}`}
+      aria-label={useContent().nav.switchTo}
+    >
+      {item("es", "/", "ES")}
+      <span className="text-slate-700">/</span>
+      {item("en", "/en", "EN")}
+    </div>
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const c = useContent();
+  const t = c.nav;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -36,7 +70,7 @@ export default function Navbar() {
         <Logo size="md" />
 
         <div className="hidden md:flex items-center gap-7">
-          {links.map((l) => (
+          {t.links.map((l) => (
             <a
               key={l.href}
               href={l.href}
@@ -45,30 +79,34 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
+          <LangSwitch />
           <a
-            href={whatsappUrl(WHATSAPP_DEFAULT_TEXT)}
+            href={whatsappUrl(c.whatsappDefault)}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-xl bg-green-500 hover:bg-green-400 px-4 py-2 text-sm font-semibold text-white transition-colors"
           >
-            Escribinos por WhatsApp
+            {t.whatsapp}
           </a>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          className="md:hidden text-slate-300 hover:text-white"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={open}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="md:hidden flex items-center gap-5">
+          <LangSwitch />
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            className="text-slate-300 hover:text-white"
+            aria-label={open ? t.closeMenu : t.openMenu}
+            aria-expanded={open}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </nav>
 
       {open && (
         <div className="md:hidden px-6 pb-6 flex flex-col gap-4">
-          {links.map((l) => (
+          {t.links.map((l) => (
             <a
               key={l.href}
               href={l.href}
@@ -79,12 +117,12 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href={whatsappUrl(WHATSAPP_DEFAULT_TEXT)}
+            href={whatsappUrl(c.whatsappDefault)}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-2 rounded-xl bg-green-500 hover:bg-green-400 px-4 py-3 text-center text-sm font-semibold text-white"
           >
-            Escribinos por WhatsApp
+            {t.whatsapp}
           </a>
         </div>
       )}

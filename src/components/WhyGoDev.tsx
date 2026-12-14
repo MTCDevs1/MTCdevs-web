@@ -4,31 +4,14 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Target, Users, TrendingUp } from "lucide-react";
+import { useContent } from "./LangProvider";
 
-const reasons = [
-  {
-    icon: Target,
-    title: "Hablás con quien lo hace",
-    description:
-      "Sin intermediarios ni call centers: tratás directo con el desarrollador que construye tu solución.",
-  },
-  {
-    icon: Users,
-    title: "Hecho a tu medida",
-    description:
-      "Antes de escribir una línea de código, entendemos cómo funciona tu negocio y qué necesitás de verdad.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Precios accesibles",
-    description:
-      "Un trabajo profesional no tiene por qué costar una fortuna. Trabajamos con negocios chicos y en crecimiento.",
-  },
-];
+const icons = [Target, Users, TrendingUp];
 
 export default function WhyGoDev() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+  const t = useContent().why;
 
   return (
     <section id="why" className="relative py-28 px-6 overflow-hidden">
@@ -41,7 +24,7 @@ export default function WhyGoDev() {
           transition={{ duration: 0.5 }}
           className="text-indigo-400 text-sm font-semibold uppercase tracking-widest mb-4"
         >
-          Por qué elegirnos
+          {t.label}
         </motion.p>
 
         <motion.h2
@@ -50,11 +33,13 @@ export default function WhyGoDev() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold tracking-tight mb-16 max-w-lg"
         >
-          ¿Por qué <span className="gradient-text">MTCDevs?</span>
+          {t.title} <span className="gradient-text">{t.titleAccent}</span>
         </motion.h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {reasons.map((r, i) => (
+          {t.items.map((r, i) => {
+            const Icon = icons[i];
+            return (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 30 }}
@@ -64,7 +49,7 @@ export default function WhyGoDev() {
             >
               {/* Icon */}
               <div className="mb-5 flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 border border-indigo-500/20">
-                <r.icon size={24} className="text-indigo-400" />
+                <Icon size={24} className="text-indigo-400" />
               </div>
 
               {/* Number accent */}
@@ -79,7 +64,8 @@ export default function WhyGoDev() {
                 {r.description}
               </p>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

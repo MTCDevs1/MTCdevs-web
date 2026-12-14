@@ -3,37 +3,14 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import { useContent } from "./LangProvider";
 
-const steps = [
-  {
-    number: "01",
-    title: "Charlamos sobre tu negocio",
-    description:
-      "Una primera charla gratis, por WhatsApp o por llamada, para entender qué necesitás.",
-  },
-  {
-    number: "02",
-    title: "Te proponemos una solución",
-    description:
-      "Te pasamos un plan y un presupuesto claros, sin plantillas genéricas ni extras que no precisás.",
-  },
-  {
-    number: "03",
-    title: "La construimos y la ponemos en marcha",
-    description:
-      "Te mostramos avances durante el desarrollo y la publicamos cuando estés conforme.",
-  },
-  {
-    number: "04",
-    title: "Te acompañamos después",
-    description:
-      "Después del lanzamiento seguimos disponibles para ajustes y mejoras a medida que tu negocio crece.",
-  },
-];
+
 
 export default function Process() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+  const t = useContent().process;
 
   return (
     <section id="process" className="scroll-mt-20 relative py-28 px-6 overflow-hidden">
@@ -46,7 +23,7 @@ export default function Process() {
           transition={{ duration: 0.5 }}
           className="text-indigo-400 text-sm font-semibold uppercase tracking-widest mb-4"
         >
-          Cómo trabajamos
+          {t.label}
         </motion.p>
 
         <motion.h2
@@ -55,7 +32,7 @@ export default function Process() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold tracking-tight mb-16"
         >
-          Simple y <span className="gradient-text">sin vueltas</span>
+          {t.title} <span className="gradient-text">{t.titleAccent}</span>
         </motion.h2>
 
         {/* Steps */}
@@ -64,7 +41,7 @@ export default function Process() {
           <div className="absolute left-[27px] top-0 bottom-0 w-px bg-gradient-to-b from-indigo-500/50 via-indigo-500/20 to-transparent hidden md:block" />
 
           <div className="flex flex-col gap-10">
-            {steps.map((step, i) => (
+            {t.steps.map((step, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, x: -20 }}
@@ -76,7 +53,7 @@ export default function Process() {
                 <div className="flex-shrink-0 relative">
                   <div className="w-14 h-14 rounded-full border border-indigo-500/40 bg-indigo-500/10 flex items-center justify-center">
                     <span className="text-indigo-400 font-mono font-bold text-sm">
-                      {step.number}
+                      {`0${i + 1}`}
                     </span>
                   </div>
                 </div>

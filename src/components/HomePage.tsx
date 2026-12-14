@@ -12,7 +12,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <main className="relative">
       <Navbar />

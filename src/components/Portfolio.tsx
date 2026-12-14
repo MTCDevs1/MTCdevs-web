@@ -5,33 +5,16 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
+import { useContent } from "./LangProvider";
 
 const projects = [
   {
     title: "Panadería y Confitería Esponda",
-    kind: "Página web institucional · Montevideo",
-    description:
-      "Sitio para una panadería tradicional del barrio Millán, pensado para que los vecinos la encuentren y sepan cuándo y dónde ir.",
-    features: [
-      "Historia y presentación del local",
-      "Horarios de atención",
-      "Dirección, teléfono y mapa de Google",
-    ],
-    tags: ["Página web", "Comercio local"],
     image: "/esponda-preview.png",
     url: "https://esponda-panaderia-y-confiteria.vercel.app/",
   },
   {
     title: "DriveOne Motors",
-    kind: "Plataforma web para automotora",
-    description:
-      "Plataforma para la venta de autos usados, con catálogo y reserva de visitas online sin llamadas ni esperas.",
-    features: [
-      "Catálogo con precio, kilometraje y ficha de cada auto",
-      "Reserva de visitas online, con o sin cuenta",
-      "Registro e ingreso de usuarios",
-    ],
-    tags: ["Aplicación web", "Catálogo", "Reservas"],
     image: "/driveone-preview.png",
     url: "https://driveone-three.vercel.app/",
   },
@@ -40,6 +23,7 @@ const projects = [
 export default function Portfolio() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+  const t = useContent().portfolio;
 
   return (
     <section id="portfolio" className="relative py-28 px-6 overflow-hidden scroll-mt-20">
@@ -50,7 +34,7 @@ export default function Portfolio() {
           transition={{ duration: 0.5 }}
           className="text-indigo-400 text-sm font-semibold uppercase tracking-widest mb-4"
         >
-          Trabajos realizados
+          {t.label}
         </motion.p>
 
         <motion.h2
@@ -59,8 +43,8 @@ export default function Portfolio() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold tracking-tight mb-5"
         >
-          Proyectos que ya están{" "}
-          <span className="gradient-text">funcionando</span>
+          {t.title}{" "}
+          <span className="gradient-text">{t.titleAccent}</span>
         </motion.h2>
 
         <motion.p
@@ -69,11 +53,13 @@ export default function Portfolio() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="text-slate-400 text-lg max-w-xl"
         >
-          Entrá a cada sitio y miralo funcionando, en la compu o en el celular.
+          {t.subtitle}
         </motion.p>
 
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {projects.map((project, i) => (
+          {projects.map((p, i) => {
+            const project = { ...p, ...t.items[i] };
+            return (
             <motion.a
               key={project.title}
               href={project.url}
@@ -88,7 +74,7 @@ export default function Portfolio() {
               <div className="relative w-full h-52 overflow-hidden">
                 <Image
                   src={project.image}
-                  alt={`Vista del sitio de ${project.title}`}
+                  alt={`${t.imageAlt} ${project.title}`}
                   fill
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 640px) 100vw, 50vw"
@@ -128,12 +114,13 @@ export default function Portfolio() {
                 </div>
 
                 <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-400 group-hover:text-indigo-300 transition-colors">
-                  Ver el sitio
+                  {t.cta}
                   <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </div>
             </motion.a>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

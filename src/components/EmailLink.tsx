@@ -3,12 +3,7 @@
 import type { MouseEvent, ReactNode } from "react";
 
 import { EMAIL } from "@/lib/site";
-
-const SUBJECT = "Consulta desde la web";
-const BODY = "Hola Martin,\n\nQuería consultar por mi negocio:\n\n";
-
-const mailtoUrl = `mailto:${EMAIL}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(BODY)}`;
-const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(BODY)}`;
+import { useContent } from "./LangProvider";
 
 // mailto: does nothing on desktops without a configured mail client (most
 // Windows PCs), so on desktop we open Gmail's compose window instead.
@@ -24,6 +19,10 @@ export default function EmailLink({
   className?: string;
   children: ReactNode;
 }) {
+  const { subject, body } = useContent().email;
+  const mailtoUrl = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (isMobile()) return;
     e.preventDefault();

@@ -4,26 +4,12 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { X, Check } from "lucide-react";
-
-const before = [
-  "Tareas a mano que te comen el día",
-  "Poca o ninguna presencia en internet",
-  "Información desordenada en papeles y planillas",
-  "Consultas que quedan sin responder",
-  "Herramientas que no se hablan entre sí",
-];
-
-const after = [
-  "Tareas repetitivas automatizadas",
-  "Una web profesional que te representa",
-  "Todo ordenado en un solo lugar",
-  "Consultas respondidas a cualquier hora",
-  "Herramientas conectadas y funcionando juntas",
-];
+import { useContent } from "./LangProvider";
 
 export default function BeforeAfter() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+  const t = useContent().beforeAfter;
 
   return (
     <section id="transformation" className="relative py-28 px-6 overflow-hidden">
@@ -36,7 +22,7 @@ export default function BeforeAfter() {
           transition={{ duration: 0.5 }}
           className="text-indigo-400 text-sm font-semibold uppercase tracking-widest mb-4"
         >
-          El cambio
+          {t.label}
         </motion.p>
 
         <motion.h2
@@ -45,8 +31,8 @@ export default function BeforeAfter() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold tracking-tight mb-16"
         >
-          Antes y{" "}
-          <span className="gradient-text">después</span>
+          {t.title}{" "}
+          <span className="gradient-text">{t.titleAccent}</span>
         </motion.h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -61,10 +47,10 @@ export default function BeforeAfter() {
               <div className="w-8 h-8 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
                 <X size={14} className="text-red-400" />
               </div>
-              <h3 className="text-slate-400 font-semibold text-lg">Antes</h3>
+              <h3 className="text-slate-400 font-semibold text-lg">{t.beforeTitle}</h3>
             </div>
             <ul className="flex flex-col gap-4">
-              {before.map((item, i) => (
+              {t.before.map((item, i) => (
                 <motion.li
                   key={i}
                   initial={{ opacity: 0, x: -10 }}
@@ -95,11 +81,11 @@ export default function BeforeAfter() {
                   <Check size={14} className="text-indigo-400" />
                 </div>
                 <h3 className="text-white font-semibold text-lg">
-                  Después
+                  {t.afterTitle}
                 </h3>
               </div>
               <ul className="flex flex-col gap-4">
-                {after.map((item, i) => (
+                {t.after.map((item, i) => (
                   <motion.li
                     key={i}
                     initial={{ opacity: 0, x: 10 }}

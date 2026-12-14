@@ -4,34 +4,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Plus } from "lucide-react";
+import { useContent } from "./LangProvider";
 
-const faqs = [
-  {
-    q: "¿Cuánto cuesta?",
-    a: "Depende de lo que necesites. En la primera charla, que es gratis, vemos qué querés lograr y te pasamos un presupuesto claro antes de empezar.",
-  },
-  {
-    q: "¿Necesito saber de tecnología?",
-    a: "No. Nosotros nos encargamos de la parte técnica y te explicamos todo en palabras simples. Vos nos contás cómo funciona tu negocio.",
-  },
-  {
-    q: "¿Qué pasa después de que la web o el chatbot están funcionando?",
-    a: "Seguimos disponibles para cambios, ajustes y mejoras. Si tu negocio cambia, la solución puede crecer con él.",
-  },
-  {
-    q: "¿Trabajan solo con empresas grandes?",
-    a: "Al contrario. Trabajamos sobre todo con negocios chicos y medianos: comercios, locales de comida, profesionales y emprendimientos.",
-  },
-  {
-    q: "¿Cómo empezamos?",
-    a: "Escribinos por WhatsApp o completá el formulario de contacto. Te respondemos en menos de 24 horas para coordinar la primera charla.",
-  },
-];
+
 
 export default function Faq() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const [open, setOpen] = useState<number | null>(0);
+  const t = useContent().faq;
 
   return (
     <section id="faq" className="relative py-28 px-6 overflow-hidden scroll-mt-20">
@@ -42,7 +23,7 @@ export default function Faq() {
           transition={{ duration: 0.5 }}
           className="text-indigo-400 text-sm font-semibold uppercase tracking-widest mb-4"
         >
-          Preguntas frecuentes
+          {t.label}
         </motion.p>
 
         <motion.h2
@@ -51,11 +32,11 @@ export default function Faq() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold tracking-tight mb-12"
         >
-          Lo que <span className="gradient-text">nos suelen preguntar</span>
+          {t.title} <span className="gradient-text">{t.titleAccent}</span>
         </motion.h2>
 
         <div className="flex flex-col gap-3">
-          {faqs.map((f, i) => {
+          {t.items.map((f, i) => {
             const isOpen = open === i;
             return (
               <motion.div
